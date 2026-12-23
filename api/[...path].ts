@@ -1,4 +1,4 @@
-import '../backend/src/types/express';
+/// <reference path="../backend/src/types/express.d.ts" />
 import { initApi } from '../backend/src/app';
 let appPromise: ReturnType<typeof initApi> | undefined;
 export default async function handler(req:any,res:any):Promise<void>{
