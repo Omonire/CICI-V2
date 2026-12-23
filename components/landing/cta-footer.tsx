@@ -26,8 +26,7 @@ export default function CtaFooter() {
           </Reveal>
           <Reveal delay={200}>
             <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-slate-400 relative">
-              Sign in with the demo account and explore a fully seeded environment —
-              516 patients, five wards, twelve visits, live clinical records.
+              Explore the prototype with synthetic sample records across patient registration, visits, appointments, admissions, billing, laboratory and pharmacy. Changes stay in this browser only; this is not a production medical-record system.
             </p>
           </Reveal>
           <Reveal delay={350}>
@@ -49,7 +48,7 @@ export default function CtaFooter() {
           </Reveal>
           <Reveal delay={500}>
             <p className="mt-8 font-mono text-[10px] tracking-[0.25em] text-slate-400 uppercase relative">
-              demo@cicigyde.local · Admin123! (development demo)
+              Choose a demo staff role on the sign-in page · Sample data only
             </p>
           </Reveal>
         </div>
