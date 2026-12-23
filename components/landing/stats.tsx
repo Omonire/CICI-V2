@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Reveal } from '@/components/ui/reveal';
 
 const STATS = [
-  { value: '12,480+', label: 'patients beded per cycle', target: 12480 },
-  { value: '<4.2s', label: 'to load the operations dashboard', target: 4 },
-  { value: '0', label: 'record conflicts permitted', target: 0 },
-  { value: '1', label: 'source of truth for care', target: 1 },
+  { value: '3', label: 'synthetic patient records', target: 3 },
+  { value: '4', label: 'demo staff roles', target: 4 },
+  { value: '12+', label: 'workflow screens to explore', target: 12 },
+  { value: '1', label: 'browser-based demo data store', target: 1 },
 ];
 
 function AnimatedCounter({ target, suffix = '', prefix = '' }: { target: number; suffix?: string; prefix?: string }) {
