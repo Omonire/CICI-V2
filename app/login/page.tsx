@@ -77,7 +77,7 @@ export default function LoginPage() {
 
         <div className="rounded-xl border-[0.5px] border-slate-700 bg-white p-7 shadow-2xl">
           <h1 className="text-lg font-semibold tracking-tight text-slate-900">Sign in to the console</h1>
-          <p className="mt-1 text-[13px] text-slate-500">Access your hospital operations dashboard.</p>
+          <p className="mt-1 text-[13px] text-slate-500">Access your hospital operations dashboard.</p>\n          <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] leading-relaxed text-amber-900"><strong>Prototype demo:</strong> use synthetic records only. Changes are saved in this browser and are not shared with other users. Do not enter real patient information.</div>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
