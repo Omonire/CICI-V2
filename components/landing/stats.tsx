@@ -1,54 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import { Reveal } from '@/components/ui/reveal';
 
 const STATS = [
-  { value: '3', label: 'synthetic patient records', target: 3 },
-  { value: '4', label: 'demo staff roles', target: 4 },
-  { value: '12+', label: 'workflow screens to explore', target: 12 },
-  { value: '1', label: 'browser-based demo data store', target: 1 },
+  { value: '3', label: 'synthetic patient records' },
+  { value: '4', label: 'demo staff roles' },
+  { value: '12+', label: 'workflow screens to explore' },
+  { value: '1', label: 'browser-based demo data store' },
 ];
-
-function AnimatedCounter({ target, suffix = '', prefix = '' }: { target: number; suffix?: string; prefix?: string }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const hasAnimated = useRef(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated.current) {
-          hasAnimated.current = true;
-          const duration = 1500;
-          const start = performance.now();
-
-          const animate = (now: number) => {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            setCount(Math.round(eased * target));
-            if (progress < 1) requestAnimationFrame(animate);
-          };
-          requestAnimationFrame(animate);
-        }
-      },
-      { threshold: 0.5 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [target]);
-
-  return (
-    <span ref={ref} className="font-mono text-[clamp(1.9rem,4vw,3rem)] font-bold tracking-tight text-slate-900">
-      <span className="text-gold-600">{prefix}{count.toLocaleString()}{suffix}</span>
-    </span>
-  );
-}
 
 export default function Stats() {
   return (
@@ -57,7 +16,9 @@ export default function Stats() {
         {STATS.map((s, i) => (
           <Reveal key={s.label} delay={i * 100} direction="up">
             <div className="relative text-center">
-              <AnimatedCounter target={s.target} suffix={s.value.includes('+') ? '+' : ''} prefix={s.value.includes('<') ? '<' : ''} />
+              <span className="font-mono text-[clamp(1.9rem,4vw,3rem)] font-bold tracking-tight text-gold-600">
+                {s.value}
+              </span>
               <p className="mt-2 text-[12px] font-medium tracking-wide text-slate-400">{s.label}</p>
               {i < 3 && (
                 <span className="absolute right-[-10px] top-1/2 hidden h-8 w-px -translate-y-1/2 bg-slate-100 md:block" />
