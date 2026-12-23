@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { listVitals, createVital } from '../controllers/vitals.controller';
+import { validateBody } from '../middleware/validate';
+import { vitalSchema } from '../schemas';
+import { requireRole } from '../middleware/role';
+import { CLINICAL } from '../config/roles';
+const r = Router();
+r.get('/', requireRole(...CLINICAL), listVitals);
+r.post('/', requireRole(...CLINICAL), validateBody(vitalSchema), createVital);
+export default r;

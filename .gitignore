@@ -1,0 +1,54 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# production
+dist/
+backend/dist/
+# Keep the FSCSS build artifact — Vercel needs it before `next build`
+!styles/dist/
+!styles/dist/output.css
+
+# misc
+.DS_Store
+*.pem
+*.log
+
+# env
+.env
+.env.local
+.env.production
+.env*.local
+.env.development
+
+# typescript
+*.tsbuildinfo
+
+# reference / inspiration folders (not part of this project)
+.sandbox/
+Folder_Strucure_Inspo/
+
+
+# uploads / temp
+uploads/
+tmp/
+
+# SQLite data (use Postgres in production)
+backend/data/
+backend/backend/
+data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# test / coverage
+coverage/
+
+.vercel
+.env*

@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { listLab, createLab, updateLabStatus } from '../controllers/lab.controller';
+import { validateBody } from '../middleware/validate';
+import { labSchema } from '../schemas';
+import { requireRole } from '../middleware/role';
+import { LAB } from '../config/roles';
+const r = Router();
+r.get('/', requireRole(...LAB), listLab);
+r.post('/', requireRole(...LAB), validateBody(labSchema), createLab);
+r.put('/:id/status', requireRole(...LAB), updateLabStatus);
+export default r;

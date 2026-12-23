@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { listInvoices, createInvoice, payInvoice } from '../controllers/billing.controller';
+import { validateBody } from '../middleware/validate';
+import { invoiceSchema } from '../schemas';
+import { requireRole } from '../middleware/role';
+import { BILLING } from '../config/roles';
+const r = Router();
+r.get('/invoices', requireRole(...BILLING), listInvoices);
+r.post('/invoices', requireRole(...BILLING), validateBody(invoiceSchema), createInvoice);
+r.post('/invoices/:id/pay', requireRole(...BILLING), payInvoice);
+export default r;

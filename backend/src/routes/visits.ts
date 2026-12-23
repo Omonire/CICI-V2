@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { listVisits, getVisit, createVisit, updateVisitStatus, visitQueue } from '../controllers/visits.controller';
+import { validateBody } from '../middleware/validate';
+import { visitSchema } from '../schemas';
+import { requireRole } from '../middleware/role';
+import { ALL_ROLES } from '../config/roles';
+const r = Router();
+r.get('/', requireRole(...ALL_ROLES), listVisits);
+r.get('/queue/:department', requireRole(...ALL_ROLES), visitQueue);
+r.get('/:id', requireRole(...ALL_ROLES), getVisit);
+r.post('/', requireRole(...ALL_ROLES), validateBody(visitSchema), createVisit);
+r.put('/:id/status', requireRole(...ALL_ROLES), updateVisitStatus);
+export default r;

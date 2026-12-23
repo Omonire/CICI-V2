@@ -1,0 +1,12 @@
+/* FSCSS Entry Point — Figured Shorthand Cascading Style Sheets
+   This file is the entry point for FSCSS compilation.
+   Add FSCSS styles here for future components.
+   Existing Tailwind CSS styles remain in app/globals.css. */
+
+/* Example FSCSS variables (uncomment to use):
+$primary: #5B2C6F;
+$secondary: #D4AC0D;
+$font-stack: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+$border-radius: 8px;
+$spacing-unit: 1rem;
+*/

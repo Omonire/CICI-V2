@@ -1,0 +1,14 @@
+import { Router } from 'express';
+import { listMedicines, createMedicine, updateMedicine, listPrescriptions, createPrescription, updatePrescriptionStatus } from '../controllers/pharmacy.controller';
+import { validateBody } from '../middleware/validate';
+import { medicineSchema, rxSchema } from '../schemas';
+import { requireRole } from '../middleware/role';
+import { PHARMACY } from '../config/roles';
+const r = Router();
+r.get('/medicines', requireRole(...PHARMACY), listMedicines);
+r.post('/medicines', requireRole(...PHARMACY), validateBody(medicineSchema), createMedicine);
+r.put('/medicines/:id', requireRole(...PHARMACY), validateBody(medicineSchema.partial()), updateMedicine);
+r.get('/prescriptions', requireRole(...PHARMACY), listPrescriptions);
+r.post('/prescriptions', requireRole(...PHARMACY), validateBody(rxSchema), createPrescription);
+r.put('/prescriptions/:id/status', requireRole(...PHARMACY), updatePrescriptionStatus);
+export default r;

@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { listPatients, getPatient, createPatient, updatePatient } from '../controllers/patients.controller';
+import { validateBody } from '../middleware/validate';
+import { patientSchema } from '../schemas';
+import { requireRole } from '../middleware/role';
+import { ALL_ROLES } from '../config/roles';
+const r = Router();
+r.get('/', requireRole(...ALL_ROLES), listPatients);
+r.get('/:id', requireRole(...ALL_ROLES), getPatient);
+r.post('/', requireRole(...ALL_ROLES), validateBody(patientSchema), createPatient);
+r.put('/:id', requireRole(...ALL_ROLES), validateBody(patientSchema.partial()), updatePatient);
+export default r;

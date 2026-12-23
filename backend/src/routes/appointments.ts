@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { listAppointments, createAppointment, updateAppointmentStatus } from '../controllers/appointments.controller';
+import { validateBody } from '../middleware/validate';
+import { appointmentSchema } from '../schemas';
+import { requireRole } from '../middleware/role';
+import { ALL_ROLES } from '../config/roles';
+const r = Router();
+r.get('/', requireRole(...ALL_ROLES), listAppointments);
+r.post('/', requireRole(...ALL_ROLES), validateBody(appointmentSchema), createAppointment);
+r.put('/:id/status', requireRole(...ALL_ROLES), updateAppointmentStatus);
+export default r;

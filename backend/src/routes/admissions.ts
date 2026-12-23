@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { listAdmissions, createAdmission, updateAdmissionStatus } from '../controllers/admissions.controller';
+import { validateBody } from '../middleware/validate';
+import { admissionSchema } from '../schemas';
+import { requireRole } from '../middleware/role';
+import { ADMISSIONS } from '../config/roles';
+const r = Router();
+r.get('/', requireRole(...ADMISSIONS), listAdmissions);
+r.post('/', requireRole(...ADMISSIONS), validateBody(admissionSchema), createAdmission);
+r.put('/:id/status', requireRole(...ADMISSIONS), updateAdmissionStatus);
+export default r;

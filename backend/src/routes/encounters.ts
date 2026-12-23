@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { listEncounters, createEncounter } from '../controllers/encounters.controller';
+import { validateBody } from '../middleware/validate';
+import { encounterSchema } from '../schemas';
+import { requireRole } from '../middleware/role';
+import { CONSULT } from '../config/roles';
+const r = Router();
+r.get('/', requireRole(...CONSULT), listEncounters);
+r.post('/', requireRole(...CONSULT), validateBody(encounterSchema), createEncounter);
+export default r;
