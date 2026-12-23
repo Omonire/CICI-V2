@@ -340,7 +340,14 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header>
         <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">{children}</div>
+          <div className="mx-auto max-w-7xl">
+              {process.env.NEXT_PUBLIC_DEMO_MODE !== 'false' && (
+                <div className="mb-5 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-[12px] leading-relaxed text-amber-900">
+                  <strong>DEMO MODE:</strong> Sample data only. Changes are saved in this browser and are not shared with other devices. Do not enter real patient information.
+                </div>
+              )}
+              {children}
+            </div>
         </main>
       </div>
     </div>
